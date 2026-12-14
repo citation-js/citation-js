@@ -258,6 +258,28 @@ ER  -`
       }],
       { format: 'object' }
     ],
+    'archive fields': [
+      [{
+        type: 'document',
+        title: '朱家驊函稿',
+        author: [{ literal: '朱家驊' }],
+        editor: [{ literal: '王某' }],
+        archive: '中央研究院近代史研究所檔案館',
+        archive_location: '301-01-09-001',
+        issued: { 'date-parts': [[1937]] }
+      }],
+      [{
+        TY: 'GEN',
+        AU: ['朱家驊'],
+        DA: '1937///',
+        PY: '1937',
+        TI: '朱家驊函稿',
+        A2: ['王某'],
+        AN: '301-01-09-001',
+        DB: '中央研究院近代史研究所檔案館'
+      }],
+      { format: 'object' }
+    ],
     'missing type': [
       [{
         title: 'A title',

@@ -4713,5 +4713,35 @@
         "translator": true
       }
     }
+  },
+  {
+    "source": "AN",
+    "target": "archive_location"
+  },
+  {
+    "source": "DB",
+    "target": "archive",
+    "when": {
+      "source": false,
+      "target": {
+        "source": false
+      }
+    }
+  },
+  {
+    "source": "A2",
+    "target": "editor",
+    "when": {
+      "source": {
+        "TY": [
+          "GEN"
+        ]
+      },
+      "target": {
+        "type": [
+          "document"
+        ]
+      }
+    }
   }
 ]
