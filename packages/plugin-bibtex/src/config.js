@@ -193,7 +193,7 @@ export default {
    * @var {Object} format
    * @property {Boolean} [format.useIdAsLabel=false] - Use the entry ID as the label instead of generating one.
    * @property {Boolean} [format.checkLabel=true] - Remove unsafe characters from the provided label (or ID).
-   * @property {Boolean} [format.asciiOnly=true] - Escape or remove non-ASCII characters.
+   * @property {Boolean} [format.asciiOnly=true] - Escape non-ASCII characters; characters without a LaTeX equivalent are kept.
    */
   format: {
     useIdAsLabel: false,
