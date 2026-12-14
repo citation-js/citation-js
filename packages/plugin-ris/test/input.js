@@ -445,6 +445,26 @@ ER  -
           keyword: 'Karnak,Karnak Magazine,New York, Metropolitan Museum of Art,New York, Metropolitan Museum of Art 17.9.2,royal sculpture MK,Senwosret III,sphinx,text'
         }
       ]
+    ],
+    'AN, DB and A2 for generic records': [
+      `TY  - GEN
+AU  - Doe, Jane
+A2  - Roe, Richard
+TI  - A letter
+AN  - 301-01-09-001
+DB  - Some Archive
+ER  -
+`,
+      [
+        {
+          type: 'document',
+          title: 'A letter',
+          author: [{ family: 'Doe', given: 'Jane' }],
+          editor: [{ family: 'Roe', given: 'Richard' }],
+          archive_location: '301-01-09-001',
+          source: 'Some Archive'
+        }
+      ]
     ]
   }
 }
