@@ -42,7 +42,8 @@ function escapeCharacter (char) {
 
 function escapeValue (value) {
   if (!config.format.asciiOnly) {
-    return value
+    // Only escape characters that are special in BibTeX
+    return value.replace(/[&%$#_{}]/g, '\\$&')
   }
 
   return value
