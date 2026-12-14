@@ -35,6 +35,9 @@ function escapeCharacter (char) {
     return `$\\${mathUnicode[char]}$`
   } else if (/^[&%$#_{}]$/.test(char)) {
     return `\\${char}`
+  } else if (char.codePointAt(0) > 0x7f) {
+    // No LaTeX equivalent known: keep the character instead of dropping it
+    return char
   } else {
     return ''
   }
@@ -52,6 +55,7 @@ function escapeValue (value) {
       (subject, diacritic) => `{\\${unicode[diacritic]} ${subject}}`
     ))
     .replace(LONE_DIACRITIC_PATTERN, '')
+    .normalize('NFC')
 }
 
 function formatRichText (value) {
