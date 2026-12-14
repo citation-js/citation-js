@@ -162,7 +162,7 @@ export function format (data, { type, format = type || 'text', spec = 'mixed' } 
 
     for (const tag in entry) {
       if (tag === 'TY') { continue }
-      tags.push(...[].concat(entry[tag]).map(value => `${tag}  - ${value.toString().replace(/(.{70})/g, '$1\n')}`))
+      tags.push(...[].concat(entry[tag]).map(value => `${tag}  - ${value}`))
     }
 
     // add type (TY) and end (ER) tag
