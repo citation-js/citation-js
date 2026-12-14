@@ -258,6 +258,22 @@ ER  -`
       }],
       { format: 'object' }
     ],
+    'long values': [
+      [{
+        type: 'webpage',
+        title: '1937: 抗戰時期中央研究院院務會議紀錄與各所報告彙編（上冊）及附錄全文校勘本',
+        author: [{ literal: '朱家驊' }],
+        issued: { 'date-parts': [[1937]] },
+        URL: 'https://archivesonline.mh.sinica.edu.tw/detail/d03ecbcd9093db671b4e58c78d2c9e76/'
+      }],
+      `TY  - ELEC
+AU  - 朱家驊
+DA  - 1937///
+PY  - 1937
+TI  - 1937: 抗戰時期中央研究院院務會議紀錄與各所報告彙編（上冊）及附錄全文校勘本
+UR  - https://archivesonline.mh.sinica.edu.tw/detail/d03ecbcd9093db671b4e58c78d2c9e76/
+ER  -`
+    ],
     'missing type': [
       [{
         title: 'A title',
