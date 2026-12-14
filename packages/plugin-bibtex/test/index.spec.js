@@ -255,6 +255,21 @@ describe('output', function () {
       assert.deepStrictEqual(actual, expected)
     })
 
+    it('still escapes special characters', function () {
+      const input = [{
+        id: 'a',
+        type: 'book',
+        title: '1937: 抗戰 A&B 50% a_b #1',
+        publisher: 'Ф & Co',
+        issued: { 'date-parts': [[1937]] }
+      }]
+
+      config.format.asciiOnly = false
+      const actual = plugins.output.format('bibtex', input)
+      assert(actual.includes('title = {1937: 抗戰 {A}\\&{B} 50\\% a\\_b \\#1}'), actual)
+      assert(actual.includes('publisher = {Ф \\& Co}'), actual)
+    })
+
     it('removes cyrillic characters', function () {
       const input = [{
         id: 'antonenko1997',
