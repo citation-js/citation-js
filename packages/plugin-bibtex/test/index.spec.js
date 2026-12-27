@@ -255,7 +255,7 @@ describe('output', function () {
       assert.deepStrictEqual(actual, expected)
     })
 
-    it('removes cyrillic characters', function () {
+    it('keeps characters without a LaTeX equivalent', function () {
       const input = [{
         id: 'antonenko1997',
         ISBN: '966-7219-00-3',
@@ -271,15 +271,31 @@ describe('output', function () {
 
       const actual = plugins.output.format('bibtex', input)
       const expected = `@book{antonenko1997,
-\taddress = {},
-\tauthor = {-, ..},
+\taddress = {Ки{\\" і}в},
+\tauthor = {Антоненко-Давидович, Б.Д.},
 \tedition = {4},
 \tisbn = {966-7219-00-3},
 \tyear = {1997},
-\tpublisher = { },
-\ttitle = {  },
+\tpublisher = {Укра{\\" і}нська книга},
+\ttitle = {Як ми говоримо},
 }\n\n`
       assert.deepStrictEqual(actual, expected)
+    })
+
+    it('keeps CJK and Hangul text, escaping the rest', function () {
+      const input = [{
+        id: 'a',
+        type: 'book',
+        title: '1937: 抗戰 & café',
+        author: [{ literal: '朱家驊' }],
+        publisher: '한국어',
+        issued: { 'date-parts': [[1937]] }
+      }]
+
+      const actual = plugins.output.format('bibtex', input)
+      assert(actual.includes('title = {1937: 抗戰 \\& caf{\\\' e}}'), actual)
+      assert(actual.includes('author = {{朱家驊}}'), actual)
+      assert(actual.includes('publisher = {한국어}'), actual)
     })
   })
 })
