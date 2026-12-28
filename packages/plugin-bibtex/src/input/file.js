@@ -148,12 +148,12 @@ export const bibtexGrammar = new util.Grammar({
         [annotationField, annotationName] = field.split(config.biber.annotationMarker + config.biber.namedAnnotationMarker)
       }
 
-      if (annotationField) {
+      if (!annotationField) {
+        output.properties[field] = value
+      } else if (annotationField !== '__proto__' && annotationField !== 'prototype' && annotationField !== 'constructor') {
         if (!output.annotations) { output.annotations = {} }
         if (!output.annotations[annotationField]) { output.annotations[annotationField] = {} }
         output.annotations[annotationField][annotationName] = value
-      } else {
-        output.properties[field] = value
       }
 
       this.consumeRule('_')

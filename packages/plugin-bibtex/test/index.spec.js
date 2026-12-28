@@ -182,6 +182,18 @@ describe('input', function () {
       })
     })
   })
+
+  it('ignores invalid annotation fields', function () {
+    const actual = plugins.input.chainLink(`@book{a,
+      constructor+an:orcid = {0000-0000-0000-000}
+    }`, { forceType: '@bibtex/text' })
+    assert.deepStrictEqual(actual, [{
+      type: 'book',
+      label: 'a',
+      properties: {}
+    }])
+    assert.deepStrictEqual(Object.orcid, undefined)
+  })
 })
 
 function getExpectedOutput (name, type) {
