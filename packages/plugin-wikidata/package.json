@@ -41,7 +41,7 @@
   "dependencies": {
     "@citation-js/date": "^0.5.0",
     "@citation-js/name": "^0.4.2",
-    "wikibase-sdk": "^11.6.4"
+    "wikibase-sdk": "^12.0.1"
   },
   "devDependencies": {
     "@citation-js/core": "^0.9.0"
