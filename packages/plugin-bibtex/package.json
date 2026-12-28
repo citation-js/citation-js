@@ -1,6 +1,6 @@
 {
   "name": "@citation-js/plugin-bibtex",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Plugin for BibTeX formats for Citation.js",
   "keywords": [
     "citation-js",
