@@ -2,7 +2,7 @@ import { deepCopy, upgradeCsl } from '../../util/index.js'
 import logger from '../../logger.js'
 
 import { get as getTypeInfo } from './register.js'
-import { type as parseType } from './type.js'
+import { type as parseType, typeRestricted as parseTypeRestricted } from './type.js'
 import { data as parseData, dataAsync as parseDataAsync } from './data.js'
 import { applyGraph, removeGraph } from './graph.js'
 
@@ -40,13 +40,19 @@ class ChainParser {
   constructor (input, options = {}) {
     this.options = Object.assign({
       generateGraph: true,
-      forceType: parseType(input),
       maxChainLength: 10,
       strict: true,
       target: '@csl/list+object'
     }, options)
 
-    this.type = this.options.forceType
+    if (this.options.forceType) {
+      this.type = this.options.forceType
+    } else if (this.options.acceptTypes) {
+      this.type = parseTypeRestricted(input, this.options.acceptTypes)
+    } else {
+      this.type = parseType(input)
+    }
+
     this.data = typeof input === 'object' ? deepCopy(input) : input
     this.graph = [
       { type: this.type, data: input }

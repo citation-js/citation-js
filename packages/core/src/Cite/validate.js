@@ -72,6 +72,8 @@ export function validateOptions (options) {
     throw new TypeError('Option maxChainLength should be a number')
   } else if (options.forceType && typeof options.forceType !== 'string') {
     throw new TypeError('Option forceType should be a string')
+  } else if (options.acceptTypes && (!Array.isArray(options.acceptTypes) || !options.acceptTypes.every(type => typeof type === 'string'))) {
+    throw new TypeError('Option acceptTypes should be an array of strings')
   } else if (options.generateGraph != null && typeof options.generateGraph !== 'boolean') {
     throw new TypeError('Option generateGraph should be a boolean')
   } else if (options.strict != null && typeof options.strict !== 'boolean') {

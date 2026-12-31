@@ -174,6 +174,7 @@ interface InputOptions {
   generateGraph: boolean
   strict: boolean
   forceType: string
+  acceptTypes: Array<string>
   target: string
 }
 

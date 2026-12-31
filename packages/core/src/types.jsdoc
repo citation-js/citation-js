@@ -15,6 +15,7 @@
  * @property {Boolean} generateGraph
  * @property {Boolean} strict
  * @property {module:@citation-js/core.plugins.input~format} forceType
+ * @property {Array<module:@citation-js/core.plugins.input~format>} acceptTypes
  * @property {module:@citation-js/core.plugins.input~format} target
  * @property {module:@citation-js/core~OutputOptions} output - Deprecated: use the {@link module:@citation-js/core.Cite#format} function and its parameters
  */

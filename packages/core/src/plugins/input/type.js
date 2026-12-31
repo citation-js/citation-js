@@ -82,6 +82,29 @@ export function type (input) {
 
 /**
  * @access public
+ * @method typeRestricted
+ * @memberof module:@citation-js/core.plugins.input
+ *
+ * @param {module:@citation-js/core~InputData} input
+ * @param {Array<module:@citation-js/core.plugins.input~format>} types
+ *
+ * @return {module:@citation-js/core.plugins.input~format} type
+ */
+export function typeRestricted (input, restrictedTypes) {
+  const dataType = dataTypeOf(input)
+
+  const applicableTypes = restrictedTypes.filter(type => types[type] && types[type].dataType === dataType)
+  const match = matchType(applicableTypes, input)
+  if (match) {
+    return match
+  }
+
+  const nativeType = parseNativeTypes(input, dataType)
+  return restrictedTypes.includes(nativeType) ? nativeType : '@invalid'
+}
+
+/**
+ * @access public
  * @method addTypeParser
  * @memberof module:@citation-js/core.plugins.input
  *

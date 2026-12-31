@@ -83,6 +83,12 @@ describe('input', function () {
           expect(chain({}, { generateGraph: false })).to.eql([{}])
           expect(chain).withArgs({}, { forceType: '@foo/bar' }).to.throwException()
         })
+        it('acceptTypes', function () {
+          expect(chain({}, { generateGraph: false })).to.eql([{}])
+          expect(chain({}, { generateGraph: false, acceptTypes: ['@foo/bar', '@csl/object'] })).to.eql([{}])
+          expect(chain({}, { generateGraph: false, acceptTypes: ['@foo/bar', '@baz/qux'], forceType: '@csl/object' })).to.eql([{}])
+          expect(chain).withArgs({}, { acceptTypes: ['@csl/list+object'] }).to.throwException()
+        })
         it('strict', function () {
           expect(chain('bogus', { strict: false })).to.eql([])
           expect(chain).withArgs('bogus').to.throwException()
@@ -155,6 +161,17 @@ describe('input', function () {
             expect().fail('chainAsync should fail if format is not available')
           } catch (e) {
             expect(e.message).to.be('No parser found for @foo/bar')
+          }
+        })
+        it('acceptTypes', async function () {
+          expect(await chainAsync({}, { generateGraph: false })).to.eql([{}])
+          expect(await chainAsync({}, { generateGraph: false, acceptTypes: ['@foo/bar', '@csl/object'] })).to.eql([{}])
+          expect(await chainAsync({}, { generateGraph: false, acceptTypes: ['@foo/bar', '@baz/qux'], forceType: '@csl/object' })).to.eql([{}])
+          try {
+            await chainAsync({}, { acceptTypes: ['@csl/list+object'] })
+            expect().fail('chainAsync should fail if type cannot be accepted')
+          } catch (e) {
+            expect(e.message).to.be('This format is not supported or recognized')
           }
         })
         it('strict', async function () {
