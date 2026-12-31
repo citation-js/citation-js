@@ -185,7 +185,16 @@
         }]},
         {"id": "f", "citation-key": "f", "type": "document", "author": [{"family": "B-C", "given": "A"}]},
         {"id": "g", "citation-key": "g", "type": "document", "author": [{"family": "A"}, {}]},
-        {"id": "h", "citation-key": "h", "type": "document", "author": [{"family": "B", "given": "A-12"}]}
+        {"id": "h", "citation-key": "h", "type": "document", "author": [{"family": "B", "given": "A-12"}]},
+        {"id": "i", "citation-key": "i", "type": "document", "author": [
+          {"family": "C", "given": "A-b"},
+          {"family": "D", "given": "A-b", "non-dropping-particle": "c"},
+          {"family": "E", "given": "A B-c-d"}
+        ]},
+        {"id": "j", "citation-key": "j", "type": "document", "author": [
+          {"family": "B-c", "given": "A"},
+          {"family": "A-b"}
+        ]}
       ]
     ],
     "with year and month without date": [

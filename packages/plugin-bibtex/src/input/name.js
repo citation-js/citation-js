@@ -45,25 +45,26 @@ export function formatNameParts (parts) {
  */
 export function orderNameParts (parts, /* istanbul ignore next */ orderGiven = true) {
   const given = []
-  const undecided = []
+  const prefix = []
+  const family = []
 
   if (orderGiven) {
     while (parts.length > 1 && parts[0].upperCase !== false) {
-      given.push(...undecided)
-      undecided.length = 0
-
-      while (parts.length > 1 && parts[0].upperCase !== false && !parts[0].hyphenated) {
-        given.push(parts.shift())
+      // Keep hyphenated parts together: the first part determines the case of
+      // the whole word, e.g. "Min-jun"
+      const word = [parts.shift()]
+      while (parts.length > 0 && word[word.length - 1].hyphenated) {
+        word.push(parts.shift())
       }
 
-      while (parts.length > 0 && parts[0].upperCase !== false && parts[0].hyphenated) {
-        undecided.push(parts.shift())
+      // The last word is (part of) the family name
+      if (parts.length > 0) {
+        given.push(...word)
+      } else {
+        family.push(...word)
       }
     }
   }
-
-  const prefix = []
-  const family = []
 
   while (parts.length > 1) {
     prefix.push(...family)
@@ -78,9 +79,6 @@ export function orderNameParts (parts, /* istanbul ignore next */ orderGiven = t
     }
   }
 
-  if (undecided.length) {
-    family.unshift(...undecided)
-  }
   if (parts.length) {
     family.push(parts[0])
   }
