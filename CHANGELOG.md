@@ -5,7 +5,9 @@
 * **plugin-bibtex:** limit field names with annotations ([a29aea9](https://github.com/citation-js/citation-js/commit/a29aea99ada78564233a03982816910504e52ed8))
 * **plugin-ris:** do not break long lines when formatting ([2c2abbc](https://github.com/citation-js/citation-js/commit/2c2abbc643b2ec40d5f868cec337c03bd7704754))
 
-# [](https://github.com/citation-js/citation-js/compare/v0.8.2...v) (2026-09-18)
+# [0.9.0](https://github.com/citation-js/citation-js/compare/v0.8.2...v0.9.0) (2026-09-18)
+
+* types!: add TypeScript definitions for all modules ([a5b87e4](https://github.com/citation-js/citation-js/commit/a5b87e434ef120422202d61e9964bc560883a800))
 
 ### chore
 
