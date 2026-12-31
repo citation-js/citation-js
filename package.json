@@ -26,8 +26,8 @@
     }
   },
   "scripts": {
-    "babel": "lerna exec --parallel -- babel src -d lib --copy-files",
-    "babel-mjs": "lerna exec --parallel -- babel src -d lib-mjs --copy-files --env-name mjs",
+    "babel": "lerna exec --parallel -- babel src -d lib --copy-files --delete-dir-on-start",
+    "babel-mjs": "lerna exec --parallel -- babel src -d lib-mjs --copy-files --delete-dir-on-start --env-name mjs",
     "lint": "standard",
     "test": "lerna run test --no-bail",
     "test:update": "node scripts/tests.wikidata.js && node scripts/tests.doi.js",
