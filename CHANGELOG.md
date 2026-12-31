@@ -1,3 +1,9 @@
+# [](https://github.com/citation-js/citation-js/compare/v0.9.1...v) (2026-12-31)
+
+### Features
+
+* **core:** add option to limit input types ([9dc89f5](https://github.com/citation-js/citation-js/commit/9dc89f547ec6a91762ac3e40043c01e3e81642a1)), closes [#211](https://github.com/citation-js/citation-js/issues/211)
+
 # [](https://github.com/citation-js/citation-js/compare/v0.9.0...v) (2026-12-28)
 
 ### Bug Fixes
